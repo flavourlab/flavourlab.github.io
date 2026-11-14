@@ -66,6 +66,21 @@ famData.forEach((f) => {
 Object.keys(sci.famiglie).forEach((k) => { if (!famData.some((f) => f.id === k)) err(`Capire: famiglia "${k}" inesistente`); });
 Object.values(sci.regole).forEach((r) => { if (!(r.liv in sci.livelli)) err(`Capire: livello di evidenza "${r.liv}" sconosciuto`); });
 
+// scheda «Gin»: ogni botanica è un alimento esistente, con ruolo, dosi e metodo validi
+const gin = load('gin.json');
+const ginNames = new Set();
+gin.botaniche.forEach((b) => {
+  const where = `Gin, botanica "${b.nome}"`;
+  if (!names.has(b.nome)) err(`${where}: non esiste in foods.json`);
+  if (ginNames.has(b.nome)) err(`${where}: duplicata`);
+  ginNames.add(b.nome);
+  if (!LEVELS.has(b.ruolo)) err(`${where}: ruolo "${b.ruolo}" non valido (testa, cuore, fondo)`);
+  if (!['mac', 'con', 'vap'].includes(b.metodo)) err(`${where}: metodo "${b.metodo}" non valido (mac, con, vap)`);
+  if (!(Array.isArray(b.dose) && b.dose.length === 2 && b.dose[0] > 0 && b.dose[1] > b.dose[0])) err(`${where}: dose deve essere [minimo, massimo] in g/L`);
+});
+if (!ginNames.has('Ginepro') || !ginNames.has('Coriandolo (semi)')) err('Gin: servono almeno Ginepro e Coriandolo (semi)');
+gin.lessico.forEach((e) => Object.keys(e.f).forEach((k) => { if (!FAMS.has(k)) err(`Gin, lessico ${e.w[0]}: famiglia "${k}" sconosciuta`); }));
+
 if (errors.length) {
   console.error(`\n✗ Dati non validi (${errors.length} errori):\n` + errors.map((e) => '  - ' + e).join('\n') + '\n');
   process.exit(1);
