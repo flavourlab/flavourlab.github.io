@@ -2,11 +2,12 @@
 
 Profili aromatici degli alimenti, un metodo per abbinarli e un generatore di cocktail, pensati da un punto di vista di miscelazione.
 
-L'app ha quattro sezioni:
+L'app ha cinque sezioni:
 
 - **Ruota degli abbinamenti**: scegli un alimento. Al centro trovi i suoi cinque gusti (dolce, acido, amaro, umami, salato), intorno gli alimenti con cui si sposa, per concordanza o per contrasto, e all'esterno gli alcolici adatti. Accanto c'è la scheda dell'alimento con i diagrammi spider di gusti e aromi.
 - **Pairing Studio**: verifica una coppia o un trio di ingredienti, anche con un alcolico. Il punteggio su 30 somma sei lenti di valutazione. Con due ingredienti scegli una lente (piramide, equilibrio, intensità, anello debole) e l'app ti consiglia il terzo ingrediente.
 - **Cocktail creator**: da 1 a 5 ingredienti, una base suggerita per vicinanza aromatica e uno stile di drink. Ottieni una ricetta da bancone, una da laboratorio (roner, fat-wash, acidi corretti) e, quando la base è forte, una a bassa gradazione. Le combinazioni che non reggono non diventano ricette.
+- **Gin**: da una descrizione («agrumato, secco e leggermente terroso») a una ricetta di gin distillato. Botaniche scelte per testa, cuore e fondo con dose e metodo (macerazione, in caldaia, nel cesto dei vapori), carica dell'alambicco in grammi di alcol e acqua, passi della cotta, perché le botaniche stanno insieme e diluizione ricalcolata con volume e gradazione misurati. Le botaniche stanno in `data/gin.json`, i calcoli in `src/domain/gin.js`.
 - **Capire**: la scienza dietro il metodo. Le molecole di ciascuna delle 18 famiglie di profumi e come si formano, i cinque gusti e i loro recettori, le sensazioni in bocca, le interazioni tra gusti con il loro grado di evidenza, l'analisi di una coppia (famiglie e molecole in comune, regole che scattano, piramide, intensità), come si calcola il giudizio, i limiti del metodo e le fonti. I testi stanno in `data/scienza.json`.
 
 Contenuto attuale: 352 alimenti in 53 categorie, 105 alcolici, 340 abbinamenti classici, 13 stili di drink.
@@ -162,6 +163,7 @@ flavour-lab/
 │  ├─ categories.json       # 53 categorie con tecnica di estrazione e allergeni
 │  ├─ classics.json         # abbinamenti della tradizione (cucina e bancone)
 │  ├─ scienza.json          # testi della sezione «Capire»: molecole, gusti, regole, fonti
+│  ├─ gin.json              # botaniche del gin: ruolo, dosi g/L, metodo, parole delle preferenze
 │  ├─ origins.json          # aree d'origine
 │  └─ spirit-groups.json    # gruppi di alcolici e struttura di drink consigliata
 ├─ src/
@@ -169,9 +171,11 @@ flavour-lab/
 │  │  ├─ core.js            # costanti, caricamento e normalizzazione dei dati
 │  │  ├─ scoring.js         # le sei lenti, stridore aromatico, partner e alcolici
 │  │  ├─ trio.js            # analisi del trio, ruoli, terzo ingrediente consigliato
-│  │  └─ recipes.js         # stili, preparazioni, garnish, coerenza base-stile
+│  │  ├─ recipes.js         # stili, preparazioni, garnish, coerenza base-stile
+│  │  └─ gin.js             # alcolometria (OIML, 20 °C), cotta e diluizione, ricetta del gin
 │  ├─ ui/app.js             # interfaccia: ruota, Pairing Studio, Cocktail creator, icone dei bicchieri
 │  ├─ ui/capire.js          # sezione «Capire»: legge il motore in sola lettura
+│  ├─ ui/gin.js             # sezione «Gin»: preferenze, ricetta, passi, diluizione
 │  ├─ styles/main.css       # stili, token colore, tema chiaro e scuro
 │  └─ main.js               # punto di ingresso
 ├─ public/favicon.svg
@@ -249,6 +253,19 @@ La gradazione usata nelle ricette sta in `src/domain/recipes.js` (oggetto `ABVX`
 - `alimenti` raccoglie le coppie tra alimenti, `alcolici` le coppie alimento + alcolico (in `b` va il nome dell'alcolico).
 - La nota è facoltativa: se c'è, compare come esempio, per esempio il nome del cocktail.
 - Un classico vale 5 nella lente «Tradizione» ed è escluso dal controllo sugli aromi che si respingono.
+
+### Una botanica del gin (`data/gin.json`)
+
+```json
+{"nome": "Cubebe", "ruolo": "cuore", "dose": [0.2, 1], "metodo": "mac", "parte": "bacche", "prep": "intere"}
+```
+
+- `nome` deve esistere in `foods.json`: il profilo aromatico viene da lì.
+- `ruolo`: `testa`, `cuore` o `fondo`. `dose`: grammi per litro di gin al 40% vol, minimo e massimo; l'app li scala con volume e gradazione.
+- `metodo`: `mac` regge la macerazione, `con` va in caldaia solo all'avvio, `vap` rende meglio nel cesto dei vapori.
+- Facoltativi: `tondo` (dà rotondità: evitata in un gin secco), `classico` (preferita a parità di profilo), `nota` (avvertenze).
+
+I calcoli usano la formula internazionale OIML per la densità di acqua e alcol a 20 °C; la resa del cuore è una stima di distillazione semplice sulla curva liquido-vapore, da correggere con le misure della cotta. In Italia distillare alcol richiede l'autorizzazione dell'Agenzia delle Dogane e dei Monopoli.
 
 ### Stili di drink e regole
 

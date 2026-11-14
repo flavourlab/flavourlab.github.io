@@ -25,6 +25,7 @@
       <button type="button" role="tab" id="tb-esplora" aria-controls="v-esplora" aria-selected="true"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><b>Esplora</b><span>un ingrediente</span></button>
       <button type="button" role="tab" id="tb-abbina" aria-controls="v-abbina" aria-selected="false" tabindex="-1"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg><b>Abbina</b><span>coppie e trii</span></button>
       <button type="button" role="tab" id="tb-crea" aria-controls="v-crea" aria-selected="false" tabindex="-1"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l-7 8z M12 13v7 M8.5 20.5h7"/></svg><b>Crea</b><span>un drink</span></button>
+      <button type="button" role="tab" id="tb-gin" aria-controls="v-gin" aria-selected="false" tabindex="-1"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v7 M12 5L8.6 2.8 M12 5l3.4-2.2 M12 8L9 6.2 M12 8l3-1.8"/><circle cx="8.6" cy="14.2" r="3"/><circle cx="15.4" cy="14.2" r="3"/><circle cx="12" cy="19.6" r="3"/></svg><b>Gin</b><span>da distillare</span></button>
       <button type="button" role="tab" id="tb-capire" aria-controls="v-capire" aria-selected="false" tabindex="-1"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5 M10.5 3.5v5.4L5.7 17.4a2 2 0 0 0 1.7 3.1h9.2a2 2 0 0 0 1.7-3.1L13.5 8.9V3.5 M7.9 14.5h8.2"/></svg><b>Capire</b><span>la scienza</span></button>
     </nav>
     <div class="tools">
@@ -122,6 +123,15 @@
       </div>
       <div class="recipe" id="ckOut" aria-live="polite"></div>
     </div>
+  </section>
+
+  <!-- ================= GIN ================= -->
+  <section id="v-gin" role="tabpanel" aria-labelledby="tb-gin" class="view" hidden>
+    <div class="vhead">
+      <h1>Crea il tuo gin</h1>
+      <p class="lead">Descrivi il gin che vuoi: ti propongo botaniche e dosi, preparo la carica dell'alambicco e ricalcolo la diluizione con le tue misure.</p>
+    </div>
+    <div class="work gin" id="ginBody"></div>
   </section>
 
   <!-- ================= CAPIRE ================= -->

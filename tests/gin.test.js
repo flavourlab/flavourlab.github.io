@@ -107,6 +107,13 @@ describe('ricette', () => {
     const N = buildGin({ prefs: parsePrefs('agrumato e terroso'), volMl: 1000, abv: 40, basket: false, macerate: false });
     N.rows.forEach(r => expect(r.method).toBe('caldaia'));
   });
+  it('togliere una botanica non cambia le altre', () => {
+    const p = parsePrefs('agrumato, secco e terroso');
+    const A = buildGin({ prefs: p, volMl: 1000, abv: 40 });
+    const out = A.rows.find(r => r.role === 'fondo').id;
+    const B = buildGin({ prefs: p, volMl: 1000, abv: 40, excluded: [out, 'ginepro'] });
+    expect(B.rows.map(r => r.id)).toEqual(A.rows.map(r => r.id).filter(id => id !== out));
+  });
   it('se il ginepro scende sotto un\'altra botanica lo segnala', () => {
     const p = parsePrefs('agrumato');
     const R0 = buildGin({ prefs: p, volMl: 1000, abv: 40 });

@@ -269,7 +269,9 @@ export function buildGin(o) {
   const style = o.style || pr.style || 'classico', level = o.level || 'equilibrato';
   const G = LEVELS[level] || LEVELS.equilibrato;
   const scale = (o.volMl / 1000) * (o.abv / 40);
-  const picks = pickBotanicals(pr, { excluded: o.excluded, added: o.added });
+  // togliere una botanica dalla proposta non rimescola le altre: si sceglie senza esclusioni e poi si toglie
+  const ex = new Set(o.excluded || []); ex.delete(JUNIPER.id);
+  const picks = pickBotanicals(pr, { added: o.added }).filter(x => !ex.has(x.c.id));
   const T = targetVec(pr);
   let j = (STYLES[style] || 0.5) + (pr.juniper > 0 ? 0.08 : pr.juniper < 0 ? -0.08 : 0) + ((pr.fams.re || 0) > 0 ? 0.04 : 0);
   j = Math.max(0.3, Math.min(0.6, j));

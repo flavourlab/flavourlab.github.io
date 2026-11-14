@@ -1,0 +1,153 @@
+/* =====================================================================
+   Flavour Lab · scheda «Gin»
+   Stessi token del resto del sito: carta, inchiostro, un solo accento per azioni e stato.
+   I metodi di estrazione si distinguono per forma (pieno, contorno, tratteggio), non per colore.
+   ===================================================================== */
+
+.gin-ctl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gin-out{min-width:0}
+
+/* ---------- descrizione ---------- */
+.gin-text{font:inherit;font-size:17px;line-height:1.45;width:100%;min-height:64px;resize:vertical;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.gin-text::placeholder{color:var(--muted)}
+.gin-text:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.gin-ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gin-ex .ex{font-size:13.5px;min-height:34px;padding:5px 12px}
+.gin-got{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.gc-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gchip{display:inline-flex;align-items:center;border:1px solid var(--line2);background:var(--raise);border-radius:999px;padding-left:2px;min-height:36px}
+.gchip .gc-b{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px 4px 4px 10px;font-size:14px;font-weight:500;color:var(--ink)}
+.gchip button.gc-b{cursor:pointer;border-radius:999px}
+.gchip button.gc-b:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.gchip.bot{border-style:dashed}
+.gchip .x{width:30px;height:30px;font-size:16px}
+.lv{display:inline-flex;gap:2px;align-items:flex-end}
+.lv b{width:4px;border-radius:1px;background:var(--line2)}
+.lv b:nth-child(1){height:6px}.lv b:nth-child(2){height:9px}.lv b:nth-child(3){height:12px}
+.lv b.on{background:var(--ink)}
+.gc-add{font:inherit;font-size:13.5px;min-height:36px;padding:4px 10px;border-radius:999px;border:1px dashed var(--line2);background:transparent;color:var(--ink2);cursor:pointer;max-width:100%}
+.gin-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.gin-lbl{font-size:14px;font-weight:500}
+.gin-row .seg button{padding:6px 12px}
+
+.gin-jump{align-self:flex-start}
+@media (min-width:961px){.gin-jump{display:none}}
+/* cinque sezioni: le descrizioni delle schede restano su una riga */
+.nav button span{white-space:nowrap}
+
+/* ---------- numeri ---------- */
+.gin-num{display:flex;flex-direction:column;gap:6px}
+.gin-num+.gin-num{border-top:1px solid var(--line);padding-top:12px}
+.gin-num label{font-size:14px;font-weight:500}
+.gin-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gin-in input{font:500 16px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;width:7.5em;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.gin-in input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.gin-in input::placeholder{color:var(--muted)}
+.gin-in .u{color:var(--muted);font-size:14px}
+.gin-in .link{margin-left:auto}
+.gin-pre{display:flex;flex-wrap:wrap;gap:5px}
+.gin-pre button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;min-height:32px;font-size:13px;font-family:var(--f-mono);cursor:pointer}
+.gin-pre button:hover{border-color:var(--ink2)}
+.gin-pre button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gin-seg2{display:flex;width:100%}
+.gin-seg2 button{flex:1;padding:8px 10px}
+.gin-chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.gin-chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);flex:none}
+.gin-chk small{display:block;color:var(--muted);font-size:12.5px}
+.gin-adv{padding-top:12px}
+.gin-advb{display:flex;flex-direction:column;gap:12px}
+
+/* ---------- scheda ---------- */
+.gin-ic{flex:none;overflow:visible}
+.gin-ic .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gin-ic .b{fill:#4F5E86;stroke:var(--ink);stroke-width:1.3}
+.gin-stats dd{font-variant-numeric:tabular-nums}
+.gin-warn{padding:14px 24px 0}
+.gin-b{display:flex;flex-direction:column;padding:6px 24px 24px}
+.gin-b>section,.gin-b>details{padding-top:22px;margin-top:20px;border-top:1px solid var(--line)}
+.gin-b>section:first-child{border-top:0;margin-top:0}
+.gin-b h3{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.gin-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.gn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--ink);color:var(--ink);font:500 12px/1 var(--f-mono);letter-spacing:0}
+.gin-spec li{grid-template-columns:96px minmax(0,1fr)}
+.gin-spec li.tot{border-top:1.5px solid var(--ink);font-weight:600}
+.gin-spec li.tot small{font-weight:400}
+.gin-b .more-d{margin-top:12px}
+.gin-b .more-d p{color:var(--ink2);max-width:68ch}
+
+/* piramide: peso per ruolo */
+.pyr{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden;margin:2px 0 8px}
+.pyr span{min-width:6px}
+.pyr-testa{background:var(--line2)}
+.pyr-cuore{background:var(--ink2)}
+.pyr-fondo{background:var(--ink)}
+.pyr-l{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.pyr-l span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.role h4{font-size:15px;font-weight:600;margin:16px 0 4px}
+.role h4 .muted{font-weight:400;font-size:13px}
+.bots{list-style:none;margin:0;padding:0}
+.bot{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"n t q x";align-items:center;gap:6px 12px;padding:9px 0;border-top:1px solid var(--line)}
+.bot:first-child{border-top:0}
+.bot .bi{grid-area:n;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.bot .bi>.ic{margin-top:3px;color:var(--muted);flex:none}
+.bot .bi>span{display:flex;flex-direction:column;min-width:0}
+.bn{font-weight:600;font-size:15.5px;text-decoration:none}
+.bn:hover{text-decoration:underline;text-underline-offset:3px}
+.bot small{color:var(--muted);font-size:12.5px;line-height:1.4}
+.bot .bw{color:var(--ink2)}
+.mt{grid-area:t;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--ink2)}
+.mt-macera{background:var(--sunk);border:1px solid var(--sunk)}
+.mt-caldaia{border:1px solid var(--line2)}
+.mt-cesto{border:1px dashed var(--ink2)}
+.gq{grid-area:q;display:inline-flex;align-items:center;gap:4px}
+.gq input{font:500 15px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;width:4.6em;text-align:right;padding:7px 8px;border-radius:9px;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.gq input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.gq em{font-style:normal;color:var(--muted);font-size:13px}
+.bot.user .gq input{border-color:var(--ink);background:var(--raise)}
+.bot .x{grid-area:x}
+.bot .x:disabled{opacity:.25;cursor:not-allowed}
+.gin-add{margin-top:12px;max-width:420px}
+.gin-b>section>.tiny.muted{margin-top:10px}
+
+/* passi da spuntare durante la cotta */
+.gsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:gs}
+.gstep{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.gstep:hover{border-color:var(--ink2)}
+.gstep .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);margin-top:1px;display:grid;place-items:center;counter-increment:gs}
+.gstep .ck::after{content:counter(gs);font:500 11px/1 var(--f-mono);color:var(--muted)}
+.gstep[aria-pressed="true"]{background:var(--raise)}
+.gstep[aria-pressed="true"] .ck{background:var(--ink);border-color:var(--ink)}
+.gstep[aria-pressed="true"] .ck::after{content:"✓";color:var(--bg);font-size:12px}
+.gstep[aria-pressed="true"]>span:last-child{color:var(--muted)}
+
+/* diluizione */
+.dil-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.dil-in .gin-num+.gin-num{border-top:0;padding-top:0}
+.dil-out{display:flex;flex-direction:column;gap:8px}
+.dil-big{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.dil-big p{font-size:15px}
+.dil-big b{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;line-height:1.15}
+.gin-prof .mixradar{max-width:520px;margin:4px auto 8px}
+.gin-legal{margin-top:20px}
+
+@media (max-width:760px){
+  .gin-warn{padding:14px 18px 0}
+  .gin-b{padding:4px 18px 18px}
+  .gin-sheet .sheet-hero .gin-ic{width:64px;height:64px}
+}
+@media (max-width:560px){
+  .bot{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n n x" "t q q";row-gap:8px}
+  .bot .mt{justify-self:start;margin-left:26px}
+  .bot .gq{justify-self:end}
+  .dil-in{grid-template-columns:minmax(0,1fr)}
+  .gin-row .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gin-ic .b{fill:#7D8DB8}}
+:root[data-theme="dark"] .gin-ic .b{fill:#7D8DB8}
+
+/* GIN-02 · la quinta scheda: descrizioni nascoste un po' prima, e meno spazio tra le schede sotto i 760 px */
+@media (max-width:1260px) and (min-width:641px){.nav button span{display:none}.nav button{padding:8px 14px}}
+@media (max-width:860px) and (min-width:641px){.bar .nav button{padding:7px 9px}}
+@media (max-width:720px) and (min-width:641px){.bar .nav button{padding:7px 6px}.bar .nav{gap:0}.bar-in{gap:8px}.brand{font-size:20px}.tools .btn{min-width:44px;padding:4px 4px}}

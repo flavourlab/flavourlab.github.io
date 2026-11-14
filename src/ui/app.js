@@ -11,6 +11,7 @@ import { TLENS, roles, spiritsForTrio, suggestThird, trio, lensReason } from '..
 import { BASES, BGROUPS, STY, abvOf, buildRecipe, coherence, fmt, styleFit, suggestBases, autoStyleFor } from '../domain/recipes.js';
 import SPINFO from '../../data/spirits-info.json';
 import { initCapire, renderCapire, routeCapire, capireHash } from './capire.js';
+import { initGin, renderGin, routeGin, ginHash } from './gin.js';
 import { $, $$, esc, tcol, TOUCH, calm, num, cap, aD, VERD, vOf, meter, REL, relTag, LENSP, STRUCT, plain, noChem, firstSentence, mark, kindOf, shortKind,
   pol, arcPath, trunc, spread, labelAt, wrapName, labelLines, radar, GLASSES, glassSVG, makeCombo, toast, copyText } from './kit.js';
 
@@ -32,6 +33,7 @@ const onBench=I=>bench.includes(I);
 // ===================== indirizzi e cronologia =====================
 function hashFor(tab){
   if(tab==='capire')return capireHash();
+  if(tab==='gin')return ginHash();
   if(tab==='esplora')return S.sel?`#esplora/${S.sel.id}`:'#esplora';
   const ids=bench.map(I=>I.id).join('+');
   if(tab==='abbina')return ids?`#abbina/${ids}`:'#abbina';
@@ -48,6 +50,7 @@ function benchFromIds(s){const arr=s.split('+').map(id=>BYID[id]).filter(Boolean
 function route(){
   const raw=decodeURIComponent(location.hash.slice(1));const [t,a,b,c]=raw.split('/');
   if(t==='capire'){routeCapire(a,b);show('capire');return;}
+  if(t==='gin'){routeGin(raw.slice(4));show('gin');return;}
   if(t==='abbina'||t==='verifica'){if(a)benchFromIds(a);show('abbina');return;}
   if(t==='crea'||t==='cocktail'){if(a)benchFromIds(a);
     if(b&&b!=='-'&&STY[b]){CK.style=b;CK.styleAuto=false;}else if(a&&!b){CK.styleAuto=true;}
@@ -59,11 +62,11 @@ function route(){
 addEventListener('popstate',route);addEventListener('hashchange',route);
 
 // ===================== sezioni =====================
-const TABS=['esplora','abbina','crea','capire'];
+const TABS=['esplora','abbina','crea','gin','capire'];
 function show(t,{push=false}={}){
   S.tab=t;
   TABS.forEach(k=>{$('#v-'+k).hidden=k!==t;const b=$('#tb-'+k);b.setAttribute('aria-selected',String(k===t));b.tabIndex=k===t?0:-1;});
-  if(t==='esplora')renderEsplora();if(t==='abbina')renderAbbina();if(t==='crea')renderCrea();if(t==='capire')renderCapire({bench:analysable()});
+  if(t==='esplora')renderEsplora();if(t==='abbina')renderAbbina();if(t==='crea')renderCrea();if(t==='gin')renderGin();if(t==='capire')renderCapire({bench:analysable()});
   renderBenches();renderTray();sync(push);}
 TABS.forEach(k=>$('#tb-'+k).addEventListener('click',()=>{if(S.tab===k)return;show(k,{push:true});scrollTo({top:0});}));
 $('#tabbar').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=TABS.indexOf(S.tab);
@@ -87,6 +90,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.
 initCapire({changed:()=>{if(S.tab==='capire')sync(false);},
   openFood:f=>{if(f&&!f.isSpirit)select(f);},
   openAbbina:(A,B)=>{if(!A||!B)return;benchSet([A,B]);show('abbina',{push:true});scrollTo({top:0});}});
+// scheda «Gin»: indirizzi #gin/q=…&v=…; i nomi delle botaniche portano a Esplora
+initGin({changed:()=>{if(S.tab==='gin')sync(false);}});
 const sciLink=(A,B,txt)=>`<a class="link tiny sci-go" href="#capire/c/${A.id}+${B.id}">${txt||'La scienza di questa coppia'} →</a>`;
 
 // ===================== banco =====================
